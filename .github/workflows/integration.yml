@@ -1,0 +1,57 @@
+name: Integration
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  room:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release and all three trees
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          fi
+          git submodule status
+          bash check.sh
+      - name: Reject a different server pin for the expected reason
+        run: |
+          cp server/engine.rev "$RUNNER_TEMP/engine.rev"
+          trap 'cp "$RUNNER_TEMP/engine.rev" server/engine.rev' EXIT
+          printf 'v9.9.9\n' > server/engine.rev
+          if bash check.sh > "$RUNNER_TEMP/refusal.log" 2>&1; then
+            echo "::error::Accepted a mismatched server engine tag"
+            exit 1
+          fi
+          grep -Fx 'Different engine pins' "$RUNNER_TEMP/refusal.log"
+      - name: Check restored pins and build refusals
+        run: |
+          bash check.sh
+          python3 -B tests/test_checkout.py -v
+          (cd mobile && python3 -B -m unittest discover -s test -p test_build.py -v) 2>&1 | tee "$RUNNER_TEMP/build-tests.log"
+          grep -F 'test_incompatible_checkout_refused' "$RUNNER_TEMP/build-tests.log" | grep -F ' ... ok'
+          (cd server && python3 -B -m unittest -v checks/test_lab_check.py)
+      - name: Get the pinned Dart SDK
+        run: bash mobile/tool/ci_flutter.sh
+      - name: Check a six-seat game and refusal paths on loopback HTTPS
+        run: |
+          trap 'docker compose -p vistokrat-ci -f server/compose.yaml down' EXIT
+          docker compose -p vistokrat-ci -f server/compose.yaml build table
+          docker compose -p vistokrat-ci -f server/compose.yaml up -d --no-build --pull never --wait --wait-timeout 90
+          python3 -B server/lab_check.py --project vistokrat-ci --dart | tee "$RUNNER_TEMP/game.log"
+          grep -F 'HTTPS 6 seats: 10 tricks, matching ledger' "$RUNNER_TEMP/game.log"
+          grep -F 'HTTPS Flutter API: wrong CA refused before admission' "$RUNNER_TEMP/game.log"
+          grep -F 'HTTPS six clients: restore, duplicate refusal' "$RUNNER_TEMP/game.log"

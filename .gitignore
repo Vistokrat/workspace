@@ -1,0 +1,10 @@
+.idea/
+.vscode/
+.DS_Store
+.runtime/
+*.log
+*.key
+*.pem
+.env*
+*.apk
+*.tar.gz

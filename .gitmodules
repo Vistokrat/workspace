@@ -1,0 +1,9 @@
+[submodule "engine"]
+	path = engine
+	url = ../engine.git
+[submodule "server"]
+	path = server
+	url = ../server.git
+[submodule "mobile"]
+	path = mobile
+	url = ../mobile.git

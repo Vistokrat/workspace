@@ -9,8 +9,8 @@ test "$(git rev-parse HEAD:server)" = "$(git -C server rev-parse HEAD)" || { ech
 test "$(git rev-parse HEAD:mobile)" = "$(git -C mobile rev-parse HEAD)" || { echo "Wrong mobile checkout" >&2; exit 1; }
 cmp -s mobile/engine.rev server/engine.rev || { echo "Different engine pins" >&2; exit 1; }
 tag=$(cat mobile/engine.rev)
-[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid engine tag" >&2; exit 1; }
-revision=$(git -C engine rev-parse --verify "refs/tags/$tag^{commit}")
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(\+[1-9][0-9]*)?$ ]] || { echo "Invalid engine tag" >&2; exit 1; }
+revision=$(git -C engine rev-parse --verify "refs/tags/$tag^{commit}") || { echo "Missing engine tag" >&2; exit 1; }
 test "$revision" = "$(git rev-parse HEAD:engine)" || { echo "Engine tag and submodule differ" >&2; exit 1; }
 mobile_tag="v$(sed -n 's/^version: //p' mobile/pubspec.yaml)"
 server_tag="v$(cat server/VERSION)"

@@ -29,7 +29,9 @@ class CheckoutTests(unittest.TestCase):
         self.assertIn("Verified engine", good.stdout)
 
     def copy_repo(self, source, destination):
-        subprocess.run(["git", "clone", "--quiet", "--no-hardlinks",
+        # A PR checkout has no branch. Keep Git advice out of unittest's result line.
+        subprocess.run(["git", "-c", "advice.detachedHead=false",
+                        "clone", "--quiet", "--no-hardlinks",
                         str(source), str(destination)], check=True, env=self.env)
 
     def check(self):
@@ -38,12 +40,25 @@ class CheckoutTests(unittest.TestCase):
 
     def rejected(self, reason):
         result = self.check()
-        self.assertNotEqual(result.returncode, 0, result.stdout)
+        with self.assertRaises(subprocess.CalledProcessError, msg=result.stdout) as failure:
+            result.check_returncode()
+        self.assertEqual(failure.exception.returncode, 1, result.stdout)
         self.assertIn(reason, result.stdout)
+        self.assertNotIn("Verified engine", result.stdout)
 
     def test_differing_pins(self):
         (self.root / "server/engine.rev").write_text("v9.9.9\n", encoding="ascii")
         self.rejected("Different engine pins")
+
+    def test_invalid_engine_build_number(self):
+        (self.root / "mobile/engine.rev").write_bytes(b"v0.1.1+02\n")
+        (self.root / "server/engine.rev").write_bytes(b"v0.1.1+02\n")
+        self.rejected("Invalid engine tag")
+
+    def test_missing_engine_rebuild(self):
+        (self.root / "mobile/engine.rev").write_bytes(b"v9.9.9+42\n")
+        (self.root / "server/engine.rev").write_bytes(b"v9.9.9+42\n")
+        self.rejected("Missing engine tag")
 
     def test_untracked_build_input(self):
         (self.root / "server/cmd/table/extra.go").write_text("package main\n", encoding="ascii")

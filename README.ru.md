@@ -6,8 +6,10 @@
 
 Одна команда загружает клиент Android, движок и сервер комнат. У каждого компонента своя история и свои теги. Для игры с ботами достаточно [клиента и движка](https://github.com/Vistokrat/mobile/blob/main/HOWTOINSTALL.ru.md).
 
+[Выпуск v0.1.1](https://github.com/Vistokrat/workspace/releases/tag/v0.1.1) · [Готовые APK](https://github.com/Vistokrat/mobile/releases/tag/v0.1.15%2B32)
+
 ```sh
-git clone --recurse-submodules https://github.com/Vistokrat/workspace.git
+git clone --branch v0.1.1 --recurse-submodules https://github.com/Vistokrat/workspace.git
 cd workspace
 bash check.sh
 ```
@@ -16,9 +18,9 @@ bash check.sh
 
 | Компонент | Версия | Задачи |
 | --- | --- | --- |
-| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | `v0.1.15+31` | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
-| [Движок](https://github.com/Vistokrat/engine/blob/main/README.ru.md) | `v0.1.1` | Правила, начисления, боты и сохранения на Rust |
-| [Сервер](https://github.com/Vistokrat/server/blob/main/README.ru.md) | `v0.2.0` | Комнаты на Go, сеансы игроков и интеграция с Docker |
+| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | [`v0.1.15+32`](https://github.com/Vistokrat/mobile/releases/tag/v0.1.15%2B32) | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
+| [Движок](https://github.com/Vistokrat/engine/blob/main/README.ru.md) | [`v0.1.1+2`](https://github.com/Vistokrat/engine/releases/tag/v0.1.1%2B2) | Правила, начисления, боты и сохранения на Rust |
+| [Сервер](https://github.com/Vistokrat/server/blob/main/README.ru.md) | [`v0.2.1`](https://github.com/Vistokrat/server/releases/tag/v0.2.1) | Комнаты на Go, сеансы игроков и интеграция с Docker |
 
 ## Как вносить изменения
 

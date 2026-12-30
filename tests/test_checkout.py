@@ -29,7 +29,9 @@ class CheckoutTests(unittest.TestCase):
         self.assertIn("Verified engine", good.stdout)
 
     def copy_repo(self, source, destination):
-        subprocess.run(["git", "clone", "--quiet", "--no-hardlinks",
+        # A PR checkout has no branch. Keep Git advice out of unittest's result line.
+        subprocess.run(["git", "-c", "advice.detachedHead=false",
+                        "clone", "--quiet", "--no-hardlinks",
                         str(source), str(destination)], check=True, env=self.env)
 
     def check(self):

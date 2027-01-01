@@ -27,6 +27,9 @@ jobs:
           fi
           git submodule status
           bash check.sh
+          python3 -B tools/check_versions.py
+          python3 -B -m unittest discover -s tests -p test_version_contract.py -v 2>&1 | tee "$RUNNER_TEMP/versions.log"
+          grep -F 'test_each_feature_is_checked_on_both_sides' "$RUNNER_TEMP/versions.log" | grep -F ' ... ok'
       - name: Reject a different server pin for the expected reason
         run: |
           cp server/engine.rev "$RUNNER_TEMP/engine.rev"

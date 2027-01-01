@@ -2,6 +2,13 @@
 
 **English** · [Русский](CHANGELOG.ru.md)
 
+## 0.1.2 — release candidate
+
+- Pair Mobile `0.1.16+33` with Server `0.3.0`. Keep Engine `0.1.1+2`, protocol 2 and rules edition 1 unchanged.
+- [Upgrade from +32](HOWTOINSTALL.md) manually. Starting with +33, the app checks `status.json` on GitHub. The public APK can offer installation. The lab build only checks status.
+- Server `0.3.0` accepts `0.1.15` clients for play. Friends, chat and filling vacant private seats with bots require the new lab client. Restarting the server clears rooms and messages.
+- [Check version declarations](tools/check_versions.py) before tags exist. Once tagged, use `bash check.sh` to check submodule commits and the Flutter bridge as well.
+
 ## 0.1.1
 
 - Pin Mobile 0.1.15+32, Engine 0.1.1+2 and Server 0.2.1 together. Keep the online engine identifier and game rules unchanged.

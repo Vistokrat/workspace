@@ -10,11 +10,11 @@
 
 В полной локальной копии проверьте версии командой `python3 -B tools/check_versions.py` из корня workspace. Нужен Python 3.11 или новее. Если Python 3 запускается командой `python`, используйте её вместо `python3`.
 
-**С +32 на +33 нужно перейти вручную.** Начиная с +33 игра проверяет `status.json` на GitHub. Установку подтверждаете вы. Публичный APK поддерживает игру без сети и по Bluetooth. Для игры на сервере соберите отдельный APK с сертификатом стенда и [сначала обновите сервер](HOWTOINSTALL.ru.md).
+**С +32 на +35 нужно перейти вручную.** Начиная с +33 игра проверяет `status.json` на GitHub (с +33 обновление до +35 доступно из приложения). Установку подтверждаете вы. Публичный APK поддерживает игру без сети и по Bluetooth. Для игры на сервере соберите отдельный APK с сертификатом стенда и [сначала обновите сервер](HOWTOINSTALL.ru.md).
 
 | Компонент | Версия | Задачи |
 | --- | --- | --- |
-| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | `v0.1.16+33` | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
+| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | `v0.1.16+35` | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
 | [Движок](https://github.com/Vistokrat/engine/blob/main/README.ru.md) | [`v0.1.1+2`](https://github.com/Vistokrat/engine/releases/tag/v0.1.1%2B2) | Правила, начисления, боты и сохранения на Rust |
 | [Сервер](https://github.com/Vistokrat/server/blob/main/README.ru.md) | `v0.3.0` | Комнаты на Go, сеансы игроков и интеграция с Docker |
 

@@ -12,7 +12,7 @@ CHECK = Path(__file__).resolve().parents[1] / "tools" / "check_versions.py"
 DART = "mobile/lib/online_version.dart"
 GO = "server/cmd/table/compatibility.go"
 FILES = {
-    "mobile/pubspec.yaml": "name: preferans\nversion: 0.1.16+33\n",
+    "mobile/pubspec.yaml": "name: preferans\nversion: 0.1.16+35\n",
     "server/VERSION": "0.3.0\n",
     "mobile/engine.rev": "v0.1.1+2\n",
     "server/engine.rev": "v0.1.1+2\n",
@@ -81,11 +81,11 @@ class VersionContractTest(unittest.TestCase):
     def test_exact_matrix(self):
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("0.1.16+33", result.stdout)
+        self.assertIn("0.1.16+35", result.stdout)
 
     def test_each_endpoint_and_format_rejects_drift(self):
         for path, needle in (
-            ("mobile/pubspec.yaml", "+33"),
+            ("mobile/pubspec.yaml", "+35"),
             ("server/VERSION", "0.3.0"),
             ("server/engine.rev", "+2"),
             ("mobile/engine.rev", "+2"),

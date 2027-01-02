@@ -10,11 +10,11 @@ One checkout brings together the Android client, the game engine and the room se
 
 In a complete local copy, run `python3 -B tools/check_versions.py` from the workspace root to check the component versions. Use Python 3.11 or later. Substitute `python` if that is your Python 3 command.
 
-**Install +33 manually over +32.** From +33, the app checks `status.json` on GitHub. You confirm installation. The public APK supports offline and Bluetooth play. For online play, build a separate APK with the lab’s public certificate and [upgrade the server first](HOWTOINSTALL.md).
+**Install +35 manually over +32.** Starting with +33, the app checks `status.json` on GitHub (so +33 can update to +35 in-app). You confirm installation. The public APK supports offline and Bluetooth play. For online play, build a separate APK with the lab’s public certificate and [upgrade the server first](HOWTOINSTALL.md).
 
 | Component | Version | Responsibilities |
 | --- | --- | --- |
-| [Mobile](https://github.com/Vistokrat/mobile) | `v0.1.16+33` | Flutter table, lessons, Android adapters, Bluetooth and score sheets |
+| [Mobile](https://github.com/Vistokrat/mobile) | `v0.1.16+35` | Flutter table, lessons, Android adapters, Bluetooth and score sheets |
 | [Engine](https://github.com/Vistokrat/engine) | [`v0.1.1+2`](https://github.com/Vistokrat/engine/releases/tag/v0.1.1%2B2) | Rust rules, scoring, opponents and saved games |
 | [Server](https://github.com/Vistokrat/server) | `v0.3.0` | Go rooms, player sessions and the Docker integration |
 

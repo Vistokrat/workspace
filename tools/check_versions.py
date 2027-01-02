@@ -14,7 +14,7 @@ from pathlib import Path
 
 # Reviewed release targets. Wire identifiers and stored formats have independent
 # lifetimes, even where their values happen to coincide today.
-APP = "0.1.16+33"
+APP = "0.1.16+35"
 PREVIOUS_APP = "0.1.15"
 SERVER = "0.3.0"
 ENGINE = "0.1.1+2"

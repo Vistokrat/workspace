@@ -17,9 +17,9 @@ git submodule foreach 'git fetch origin --tags'
 bash check.sh
 ```
 
-## Upgrade from +32 to +33
+## Upgrade from +32 to +35
 
-Build +32 has no in-app updater. Once `v0.1.16+33` appears in the [mobile releases](https://github.com/Vistokrat/mobile/releases), install the public APK manually over +32.
+Build +32 has no in-app updater (build +33 can update to +35 in-app). Once `v0.1.16+35` appears in the [mobile releases](https://github.com/Vistokrat/mobile/releases), install the public APK manually over +32.
 
 1. Match the installed architecture, `arm64-v8a` or `x86_64`. Verify the file’s SHA-256 against `SHA256SUMS` and the signing certificate against the installed app.
 2. Open the APK and confirm installation in Android. If Android refuses the update, keep the installed game and its data. Use a separate device to test a different signer.
@@ -31,7 +31,7 @@ The public APK has no game server configured. Online play requires a separate bu
 
 1. Finish active games and wait for results to reach the profiles. Stopping the server clears rooms and messages. The server sees message text and keeps it in memory for up to 24 hours.
 2. Stop the server and back up the entire private `TABLE_DATA` directory. Keep the Compose project name and the `identity` volume. Avoid `down -v`, which removes volumes.
-3. Start Server `0.3.0` first. The old server `0.2.1` rejects client `0.1.16`. Check `table version`, then join with lab builds `0.1.15+32` and `0.1.16+33`. Verify the existing profile. Friends, chat and filling seats with bots require the new client. See `server/HOWTOINSTALL.md` in this checkout.
+3. Start Server `0.3.0` first. The old server `0.2.1` rejects client `0.1.16`. Check `table version`, then join with lab builds `0.1.15+32` and `0.1.16+35`. Verify the existing profile. Friends, chat and filling seats with bots require the new client. See `server/HOWTOINSTALL.md` in this checkout.
 
 ## Run one component
 
@@ -57,7 +57,7 @@ sha256sum -c SHA256SUMS
 git clone --branch v0.1.2 workspace.bundle workspace
 git clone --branch v0.1.1+2 engine.bundle workspace/engine
 git clone --branch v0.3.0 server.bundle workspace/server
-git clone --branch v0.1.16+33 mobile.bundle workspace/mobile
+git clone --branch v0.1.16+35 mobile.bundle workspace/mobile
 cd workspace
 git submodule init
 git submodule status

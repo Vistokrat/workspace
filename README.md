@@ -31,3 +31,7 @@ bash check.sh
 Change the component that owns the behaviour and keep its tests alongside the change. Update the interface contract in both languages when a caller must change. For a coordinated release, select tested component tags, update the three Git links in a single workspace commit and run [integration](.github/workflows/integration.yml). The parent stores the commit IDs. The relative URLs in [.gitmodules](.gitmodules) keep all three checkouts next to one another.
 
 Start from a full clone. GitHub source archives do not include the submodule contents.
+
+## License
+
+Source code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`). Third-party assets included in `mobile` keep their own licenses: `Manrope` and `Lora` fonts under `SIL OFL-1.1`, and `Kenney Casino Audio 1.1` sound effects under `CC0-1.0`.

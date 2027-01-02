@@ -6,21 +6,25 @@
 
 Одна команда загружает клиент Android, движок и сервер комнат. У каждого компонента своя история и свои теги. Для игры с ботами достаточно [клиента и движка](https://github.com/Vistokrat/mobile/blob/main/HOWTOINSTALL.ru.md).
 
-[Выпуск v0.1.1](https://github.com/Vistokrat/workspace/releases/tag/v0.1.1) · [Готовые APK](https://github.com/Vistokrat/mobile/releases/tag/v0.1.15%2B32)
+## Кандидат на выпуск `v0.1.2`
 
-```sh
-git clone --branch v0.1.1 --recurse-submodules https://github.com/Vistokrat/workspace.git
-cd workspace
-bash check.sh
-```
+В полной локальной копии проверьте версии командой `python3 -B tools/check_versions.py` из корня workspace. Нужен Python 3.11 или новее. Если Python 3 запускается командой `python`, используйте её вместо `python3`.
 
-Проверяйте чистую копию до начала сборки. Нужны Git, Bash и Python версии 3.11 или новее. Если Python 3 запускается командой `python`, укажите `PYTHON=python`.
+**С +32 на +35 нужно перейти вручную.** Начиная с +33 игра проверяет `status.json` на GitHub (с +33 обновление до +35 доступно из приложения). Установку подтверждаете вы. Публичный APK поддерживает игру без сети и по Bluetooth. Для игры на сервере соберите отдельный APK с сертификатом стенда и [сначала обновите сервер](HOWTOINSTALL.ru.md).
 
 | Компонент | Версия | Задачи |
 | --- | --- | --- |
-| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | [`v0.1.15+32`](https://github.com/Vistokrat/mobile/releases/tag/v0.1.15%2B32) | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
+| [Клиент](https://github.com/Vistokrat/mobile/blob/main/README.ru.md) | `v0.1.16+35` | Стол на Flutter, обучение, Android, Bluetooth и запись пули |
 | [Движок](https://github.com/Vistokrat/engine/blob/main/README.ru.md) | [`v0.1.1+2`](https://github.com/Vistokrat/engine/releases/tag/v0.1.1%2B2) | Правила, начисления, боты и сохранения на Rust |
-| [Сервер](https://github.com/Vistokrat/server/blob/main/README.ru.md) | [`v0.2.1`](https://github.com/Vistokrat/server/releases/tag/v0.2.1) | Комнаты на Go, сеансы игроков и интеграция с Docker |
+| [Сервер](https://github.com/Vistokrat/server/blob/main/README.ru.md) | `v0.3.0` | Комнаты на Go, сеансы игроков и интеграция с Docker |
+
+После появления тегов в [репозитории workspace](https://github.com/Vistokrat/workspace) загрузите комплект вместе с субмодулями. Установите Git и Bash. Если нужно, задайте `PYTHON=python` для `check.sh`.
+
+```sh
+git clone --branch v0.1.2 --recurse-submodules https://github.com/Vistokrat/workspace.git
+cd workspace
+bash check.sh
+```
 
 ## Как вносить изменения
 
